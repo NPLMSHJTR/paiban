@@ -1,0 +1,38 @@
+{
+  "name": "paiban",
+  "version": "1.0.0",
+  "description": "中文排版体检：查出中英混排、半角标点、省略号、破折号等问题并一键修好，且绝不改动代码块、链接与 HTML 标签。零依赖。",
+  "type": "module",
+  "main": "./src/paiban.mjs",
+  "exports": {
+    ".": "./src/paiban.mjs",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "paiban": "./bin/paiban.mjs"
+  },
+  "files": ["src", "bin", "docs", "README.md", "LICENSE"],
+  "scripts": {
+    "test": "node --test test/paiban.test.mjs"
+  },
+  "engines": { "node": ">=18" },
+  "keywords": [
+    "chinese",
+    "typography",
+    "linter",
+    "formatter",
+    "cjk",
+    "pangu",
+    "markdown",
+    "proofreading",
+    "zero-dependencies"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NPLMSHJTR/paiban.git"
+  },
+  "homepage": "https://nplmshjtr.github.io/paiban/",
+  "bugs": { "url": "https://github.com/NPLMSHJTR/paiban/issues" },
+  "author": "NPLMSHJTR",
+  "license": "MIT"
+}

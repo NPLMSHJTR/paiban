@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>paiban — 中文排版体检</title>
+<meta name="description" content="粘贴一段中文，立刻查出中英混排、半角标点、省略号、破折号等问题，一键修好。代码块、链接、HTML 标签绝不会被改坏。零依赖。">
+<meta name="theme-color" content="#faf7f0">
+<meta name="author" content="NPLMSHJTR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="paiban — 中文排版体检">
+<meta property="og:description" content="中英混排、半角标点、省略号、破折号……一键修好，且不碰你的代码块。">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<a class="skip" href="#editor">跳到编辑器</a>
+
+<header class="topbar">
+  <a class="brand" href="./">
+    <span class="seal" aria-hidden="true">排</span>
+    <span class="brand-text">paiban<em>排版体检</em></span>
+  </a>
+  <nav class="nav">
+    <a href="#rules">规则</a>
+    <a href="#cli">命令行</a>
+    <a href="https://github.com/NPLMSHJTR/paiban" class="nav-git">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="kicker">中文排版 · 零依赖 · 本地运行</p>
+      <h1>中文排版，<br><em>交给红笔。</em></h1>
+      <p class="lede">
+        把一段文字粘进来，立刻标出中英混排、半角标点、省略号、破折号这类问题，并给出修好的版本。
+        <strong>代码块、行内代码、链接和 HTML 标签一律不动</strong>——这是所有同类工具最容易翻车的地方。
+      </p>
+    </div>
+  </section>
+
+  <section class="workbench" id="editor">
+    <div class="wrap">
+
+      <div class="toolbar">
+        <div class="score" id="score">
+          <span class="score-num" id="score-num">—</span>
+          <span class="score-label" id="score-label">等待输入</span>
+        </div>
+        <div class="toolbar-actions">
+          <button class="btn" id="btn-sample" type="button">载入一段乱文</button>
+          <button class="btn" id="btn-clear" type="button">清空</button>
+          <button class="btn btn-primary" id="btn-copy" type="button">复制修复结果</button>
+        </div>
+      </div>
+
+      <div class="rule-chips" id="rule-chips" role="group" aria-label="启用哪些规则"></div>
+
+      <div class="panes">
+        <section class="pane">
+          <header class="pane-head">
+            <h2>原文</h2>
+            <span class="pane-meta" id="meta-in">0 字</span>
+          </header>
+          <textarea id="input" spellcheck="false" placeholder="把要检查的中文粘贴到这里……" aria-label="待检查的文本"></textarea>
+        </section>
+
+        <section class="pane">
+          <header class="pane-head">
+            <h2>修复后</h2>
+            <span class="pane-meta" id="meta-out">—</span>
+          </header>
+          <pre class="output" id="output"><span class="placeholder">修好的文本会出现在这里，绿色是新增，红色是删掉的。</span></pre>
+        </section>
+
+        <section class="pane">
+          <header class="pane-head">
+            <h2>体检报告</h2>
+            <span class="pane-meta" id="meta-rules">8 条规则</span>
+          </header>
+          <div class="report" id="report">
+            <p class="placeholder">还没有检查任何文本。</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="rules-block" id="rules">
+    <div class="wrap">
+      <header class="section-head">
+        <h2>八条规则</h2>
+        <p class="section-note">
+          每条规则都写明了「为什么」和「依据什么」。依据不是我的偏好，而是 GB/T 15834 与中文文案排版指北。
+        </p>
+      </header>
+      <div class="rule-table" id="rule-table"></div>
+    </div>
+  </section>
+
+  <section class="cli-block" id="cli">
+    <div class="wrap">
+      <header class="section-head">
+        <h2>也能在终端里跑</h2>
+        <p class="section-note">同一套内核，CI 里可以直接卡住排版不达标的提交。</p>
+      </header>
+
+      <div class="cli-grid">
+        <pre class="shell"><code><span class="c"># 检查（有问题时退出码为 1）</span>
+$ paiban README.md
+
+<span class="c"># 就地修好</span>
+$ paiban README.md --fix
+
+<span class="c"># 只输出修复结果，走管道</span>
+$ cat notes.md | paiban --stdout &gt; notes.fixed.md
+
+<span class="c"># 只查某几条规则</span>
+$ paiban --rules cjk-latin-space,ellipsis doc.md</code></pre>
+
+        <div class="cli-side">
+          <h3>当成库</h3>
+          <pre class="shell sm"><code>import { lint, fix } from "paiban";
+
+lint("在GitHub上,共3个").issues;
+// [{ id: "halfwidth-punct", count: 1, ... }]
+
+fix("在GitHub上,共3个");
+// "在 GitHub 上，共 3 个"</code></pre>
+          <p class="cli-note">
+            纯 ESM，零依赖，Node 18+ 与浏览器通用。本项目不发布到 npm，
+            用 <code>npm i github:NPLMSHJTR/paiban</code> 从 GitHub 安装。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span>paiban · MIT · 2026</span>
+    <span>文本只在你浏览器里处理，不发往任何服务器。</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>
