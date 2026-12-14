@@ -468,6 +468,35 @@ h1 em::after {
   color: var(--ink-2);
 }
 
+.pane-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.del-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  color: var(--muted);
+  cursor: pointer;
+  user-select: none;
+  font-family: var(--sans);
+}
+
+.del-toggle input {
+  width: 11px;
+  height: 11px;
+  accent-color: var(--red);
+  cursor: pointer;
+  margin: 0;
+}
+
+.output:not(.show-del) .del {
+  display: none;
+}
+
 .pane-meta {
   font-family: var(--mono);
   font-size: 10.5px;

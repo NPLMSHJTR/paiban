@@ -300,6 +300,11 @@ function boot() {
   renderTable();
   els.metaRules.textContent = `${RULES.length} 条规则`;
 
+  const showDel = $("show-del");
+  showDel.addEventListener("change", () => {
+    els.output.classList.toggle("show-del", showDel.checked);
+  });
+
   els.input.addEventListener("input", run);
   els.input.addEventListener("keydown", (e) => {
     if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
